@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -614,7 +615,6 @@ section {
 
 /* =====================================================
    09A. ANIMATED CHATBOT CHARACTER
-   Visual-only illustration. No chat interface.
 ===================================================== */
 
 .mindset-bot-wrap {
@@ -642,8 +642,6 @@ section {
         transform: translateY(-15px) rotate(1deg);
     }
 }
-
-/* Antenna */
 
 .bot-antenna {
     position: absolute;
@@ -680,8 +678,6 @@ section {
     }
 }
 
-/* Robot head */
-
 .bot-head {
     position: absolute;
     top: 25px;
@@ -697,8 +693,6 @@ section {
     z-index: 3;
 }
 
-/* Side ear pieces */
-
 .bot-ear {
     position: absolute;
     top: 62px;
@@ -709,15 +703,8 @@ section {
     z-index: 2;
 }
 
-.bot-ear.left {
-    left: 25px;
-}
-
-.bot-ear.right {
-    right: 25px;
-}
-
-/* Face screen */
+.bot-ear.left { left: 25px; }
+.bot-ear.right { right: 25px; }
 
 .bot-face {
     position: absolute;
@@ -742,15 +729,9 @@ section {
 }
 
 @keyframes botBlink {
-    0%, 44%, 48%, 100% {
-        transform: scaleY(1);
-    }
-    46% {
-        transform: scaleY(.08);
-    }
+    0%, 44%, 48%, 100% { transform: scaleY(1); }
+    46% { transform: scaleY(.08); }
 }
-
-/* Robot mouth */
 
 .bot-mouth {
     position: absolute;
@@ -761,8 +742,6 @@ section {
     border-bottom: 2px solid #9875ff;
     border-radius: 0 0 50% 50%;
 }
-
-/* Robot body */
 
 .bot-body {
     position: absolute;
@@ -800,8 +779,6 @@ section {
     }
 }
 
-/* Arms */
-
 .bot-arm {
     position: absolute;
     top: 137px;
@@ -835,8 +812,6 @@ section {
     50% { transform: rotate(-48deg); }
 }
 
-/* Robot feet */
-
 .bot-foot {
     position: absolute;
     top: 185px;
@@ -848,15 +823,8 @@ section {
     z-index: 1;
 }
 
-.bot-foot.left {
-    left: 62px;
-}
-
-.bot-foot.right {
-    right: 62px;
-}
-
-/* Ground shadow */
+.bot-foot.left { left: 62px; }
+.bot-foot.right { right: 62px; }
 
 .bot-shadow {
     width: 105px;
@@ -1382,37 +1350,18 @@ footer {
 
 .footer-content {
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.footer-brand {
-    font-weight: 800;
-}
-
-.footer-brand span {
-    color: var(--secondary);
+    text-align: center;
+    padding: 24px 0;
 }
 
 .footer-text {
+    width: 100%;
+    text-align: center;
+    line-height: 1.6;
     color: var(--muted);
     font-size: .78rem;
-}
-
-.footer-links {
-    display: flex;
-    gap: 20px;
-}
-
-.footer-links a {
-    color: var(--muted);
-    font-size: .8rem;
-}
-
-.footer-links a:hover {
-    color: var(--secondary);
 }
 
 /* =====================================================
@@ -1620,53 +1569,86 @@ footer {
         transform: scale(.82);
     }
 }
-.footer-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 24px 0;
-}
 
-.footer-text {
-    width: 100%;
-    text-align: center;
-    line-height: 1.6;
-}
 /* =====================================================
-   CUSTOM ROUND CURSOR
+   20. CUSTOM ROUND CURSOR
 ===================================================== */
 
-body {
-    cursor: none;
-}
+/* Enable only for devices with a precise mouse pointer */
 
-.custom-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 14px;
-    height: 14px;
-    border: 2px solid #00d4ff;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99999;
-    transform: translate(-50%, -50%);
-    transition:
-        width 0.2s ease,
-        height 0.2s ease,
-        background 0.2s ease;
-}
+@media (hover: hover) and (pointer: fine) {
 
-.custom-cursor.hover {
-    width: 32px;
-    height: 32px;
-    background: rgba(0, 212, 255, 0.15);
-}
-
-/* Disable custom cursor on touch devices */
-@media (hover: none), (pointer: coarse) {
     body {
+        cursor: none;
+    }
+
+    a,
+    button,
+    input,
+    textarea,
+    select {
+        cursor: none;
+    }
+
+    input,
+    textarea {
+        cursor: text;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 14px;
+        height: 14px;
+
+        border: 2px solid var(--secondary);
+        border-radius: 50%;
+
+        pointer-events: none;
+        z-index: 99999;
+
+        transform: translate(-50%, -50%);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            width .22s ease,
+            height .22s ease,
+            background .22s ease,
+            border-color .22s ease,
+            opacity .22s ease,
+            visibility .22s ease;
+
+        will-change: left, top;
+    }
+
+    .custom-cursor.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .custom-cursor.hover {
+        width: 34px;
+        height: 34px;
+
+        background: rgba(36,213,229,.13);
+        border-color: var(--primary);
+    }
+}
+
+/* Touchscreen devices use the normal system cursor */
+
+@media (hover: none), (pointer: coarse) {
+
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select {
         cursor: auto;
     }
 
@@ -1676,7 +1658,7 @@ body {
 }
 
 /* =====================================================
-   20. ACCESSIBILITY
+   21. ACCESSIBILITY
 ===================================================== */
 
 :focus-visible {
@@ -1685,6 +1667,7 @@ body {
 }
 
 @media(prefers-reduced-motion:reduce) {
+
     *,
     *::before,
     *::after {
@@ -1698,12 +1681,19 @@ body {
         opacity: 1;
         transform: none;
     }
+
+    .custom-cursor {
+        transition: none !important;
+    }
 }
 
 </style>
 </head>
-<div class="custom-cursor"></div>
+
 <body>
+
+<!-- CUSTOM CURSOR: MUST BE INSIDE BODY -->
+<div class="custom-cursor" aria-hidden="true"></div>
 
 <div class="ambient one"></div>
 <div class="ambient two"></div>
@@ -1752,7 +1742,7 @@ body {
         <div class="hero-content reveal">
 
             <h1>
-                Building AI 
+                Building AI
                 <span class="gradient-text">Powered Solutions</span>
             </h1>
 
@@ -1800,8 +1790,6 @@ body {
             </div>
 
         </div>
-
-        <!-- AI ORBIT VISUAL -->
 
         <div class="ai-visual reveal">
 
@@ -1948,8 +1936,6 @@ body {
             through experimentation and persistence.
         </p>
 
-        <!-- ANIMATED CHATBOT CHARACTER -->
-
         <div class="mindset-bot-wrap" aria-label="Animated chatbot robot illustration">
 
             <div class="mindset-bot" role="img" aria-label="A friendly animated AI robot">
@@ -1962,12 +1948,9 @@ body {
                 <div class="bot-head">
 
                     <div class="bot-face">
-
                         <span class="bot-eye"></span>
                         <span class="bot-eye"></span>
-
                         <div class="bot-mouth"></div>
-
                     </div>
 
                 </div>
@@ -2162,7 +2145,6 @@ body {
                 </h2>
 
                 <p class="agentic-description">
-
                     An independent engineering project inspired by
                     modern Agentic AI platforms.
 
@@ -2170,7 +2152,6 @@ body {
                     components can work together to execute tasks,
                     manage context, coordinate workflows and
                     interact with external systems.
-
                 </p>
 
                 <ul class="agentic-list">
@@ -2196,43 +2177,24 @@ body {
                     SYSTEM ARCHITECTURE / CONCEPTUAL OVERVIEW
                 </div>
 
-                <div class="arch-node">
-                    USER REQUEST
-                </div>
+                <div class="arch-node">USER REQUEST</div>
 
                 <div class="arch-arrow">↓</div>
 
-                <div class="arch-node">
-                    AGENT ORCHESTRATION
-                </div>
+                <div class="arch-node">AGENT ORCHESTRATION</div>
 
                 <div class="arch-arrow">↓</div>
 
                 <div class="arch-columns">
-
-                    <div class="arch-node">
-                        Workflow Engine
-                    </div>
-
-                    <div class="arch-node">
-                        Memory & Context
-                    </div>
-
-                    <div class="arch-node">
-                        Compliance & Audit
-                    </div>
-
-                    <div class="arch-node">
-                        Integration Layer
-                    </div>
-
+                    <div class="arch-node">Workflow Engine</div>
+                    <div class="arch-node">Memory & Context</div>
+                    <div class="arch-node">Compliance & Audit</div>
+                    <div class="arch-node">Integration Layer</div>
                 </div>
 
                 <div class="arch-arrow">↓</div>
 
-                <div class="arch-node">
-                    AUTONOMOUS EXECUTION
-                </div>
+                <div class="arch-node">AUTONOMOUS EXECUTION</div>
 
                 <div class="arch-footer">
                     Intelligent Processing · Coordination · Results
@@ -2271,8 +2233,6 @@ body {
         </div>
 
         <div class="project-grid">
-
-            <!-- PROJECT 01 -->
 
             <article class="project-card reveal">
 
@@ -2316,8 +2276,6 @@ body {
 
             </article>
 
-            <!-- PROJECT 02 -->
-
             <article class="project-card reveal">
 
                 <div class="project-top">
@@ -2359,8 +2317,6 @@ body {
 
             </article>
 
-            <!-- PROJECT 03 -->
-
             <article class="project-card reveal">
 
                 <div class="project-top">
@@ -2400,8 +2356,6 @@ body {
                 </div>
 
             </article>
-
-            <!-- PROJECT 04 -->
 
             <article class="project-card reveal">
 
@@ -2443,8 +2397,6 @@ body {
 
             </article>
 
-            <!-- PROJECT 05 -->
-
             <article class="project-card reveal">
 
                 <div class="project-top">
@@ -2484,8 +2436,6 @@ body {
                 </div>
 
             </article>
-
-            <!-- PROJECT 06 -->
 
             <article class="project-card reveal">
 
@@ -2564,84 +2514,59 @@ body {
         <div class="timeline">
 
             <div class="timeline-item reveal">
-
                 <div class="timeline-dot"></div>
-
                 <h3>B.Tech – Computer Science and Engineering</h3>
-
                 <div class="timeline-date">2023 – 2027</div>
-
                 <p>
                     Pursuing Computer Science Engineering at
                     Puducherry Technological University, with
                     an interest in AI, software engineering,
                     databases and computer systems.
                 </p>
-
             </div>
 
             <div class="timeline-item reveal">
-
                 <div class="timeline-dot"></div>
-
                 <h3>AI & Generative AI Development</h3>
-
                 <div class="timeline-date">PROJECT-BASED LEARNING</div>
-
                 <p>
                     Worked on local LLM integration, AI-assisted
                     troubleshooting, knowledge retrieval and
                     application development using Python and Django.
                 </p>
-
             </div>
 
             <div class="timeline-item reveal">
-
                 <div class="timeline-dot"></div>
-
                 <h3>Backend & System Development</h3>
-
                 <div class="timeline-date">PROJECT-BASED LEARNING</div>
-
                 <p>
                     Explored REST APIs, database integration,
                     microservices, client-server communication
                     and modular application architecture.
                 </p>
-
             </div>
 
             <div class="timeline-item reveal">
-
                 <div class="timeline-dot"></div>
-
                 <h3>Technical Sessions & Panel Discussions</h3>
-
                 <div class="timeline-date">TECHNICAL DEVELOPMENT</div>
-
                 <p>
                     Participated in technical sessions and panel
                     discussions covering emerging technologies,
                     Artificial Intelligence and Computer Science.
                 </p>
-
             </div>
 
             <div class="timeline-item reveal">
-
                 <div class="timeline-dot"></div>
-
                 <h3>Application Development & Technical Activities</h3>
-
                 <div class="timeline-date">ADDITIONAL EXPERIENCE</div>
-
                 <p>
                     Worked on Android application development,
                     farmer assistance application concepts,
                     database management and event promotion activities.
                 </p>
-
             </div>
 
         </div>
@@ -2756,22 +2681,17 @@ body {
                 </p>
 
                 <div class="contact-detail">
-
                     <div class="contact-icon">✉️</div>
-
                     <div>
                         <small>Email</small>
                         <a href="mailto:pavankumarkommu9@gmail.com">
                             pavankumarkommu9@gmail.com
                         </a>
                     </div>
-
                 </div>
 
                 <div class="contact-detail">
-
                     <div class="contact-icon">💻</div>
-
                     <div>
                         <small>GitHub</small>
                         <a href="https://github.com/KommuPavan99"
@@ -2779,13 +2699,10 @@ body {
                             github.com/KommuPavan99
                         </a>
                     </div>
-
                 </div>
 
                 <div class="contact-detail">
-
                     <div class="contact-icon">🔗</div>
-
                     <div>
                         <small>LinkedIn</small>
                         <a href="https://www.linkedin.com/in/kommu-pavan-kumar"
@@ -2793,13 +2710,10 @@ body {
                             LinkedIn Profile
                         </a>
                     </div>
-
                 </div>
 
                 <div class="contact-detail">
-
                     <div class="contact-icon">🌍</div>
-
                     <div>
                         <small>Portfolio</small>
                         <a href="https://kommupavan99.github.io/"
@@ -2807,7 +2721,6 @@ body {
                             kommupavan99.github.io
                         </a>
                     </div>
-
                 </div>
 
             </div>
@@ -2886,8 +2799,6 @@ body {
             Built with curiosity and code.
         </div>
 
-        
-
     </div>
 
 </footer>
@@ -2918,6 +2829,7 @@ menuToggle.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+
     menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation menu" : "Open navigation menu"
@@ -3110,31 +3022,86 @@ window.addEventListener("load", () => {
     document.body.classList.add("loaded");
 
 });
-// =====================================================
-// CUSTOM ROUND CURSOR
-// =====================================================
+
+/* =====================================================
+   08. CUSTOM ROUND CURSOR
+===================================================== */
 
 const cursor = document.querySelector(".custom-cursor");
 
-if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+const finePointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+);
 
-    document.addEventListener("mousemove", (e) => {
-        cursor.style.left = `${e.clientX}px`;
-        cursor.style.top = `${e.clientY}px`;
+if (cursor && finePointer.matches) {
+
+    // Move the circular cursor with the mouse
+
+    document.addEventListener("mousemove", event => {
+
+        cursor.style.left = `${event.clientX}px`;
+        cursor.style.top = `${event.clientY}px`;
+
+        cursor.classList.add("visible");
+
     });
 
-    document.querySelectorAll("a, button, .btn").forEach((element) => {
+    // Hide cursor when the mouse leaves the page
+
+    document.addEventListener("mouseleave", () => {
+
+        cursor.classList.remove("visible");
+        cursor.classList.remove("hover");
+
+    });
+
+    // Show cursor when the mouse re-enters the page
+
+    document.addEventListener("mouseenter", () => {
+
+        cursor.classList.add("visible");
+
+    });
+
+    // Interactive elements that trigger the hover effect
+
+    const interactiveElements = document.querySelectorAll(
+        "a, button, input, textarea, select, .btn, .skill-card, .project-card, .achievement, .panel"
+    );
+
+    interactiveElements.forEach(element => {
 
         element.addEventListener("mouseenter", () => {
+
             cursor.classList.add("hover");
+
         });
 
         element.addEventListener("mouseleave", () => {
+
             cursor.classList.remove("hover");
+
         });
 
     });
+
 }
+
+/* =====================================================
+   09. CLEANUP FOR POINTER TYPE CHANGES
+===================================================== */
+
+finePointer.addEventListener("change", event => {
+
+    if (!event.matches && cursor) {
+
+        cursor.classList.remove("visible");
+        cursor.classList.remove("hover");
+
+    }
+
+});
+
 </script>
 
 </body>
